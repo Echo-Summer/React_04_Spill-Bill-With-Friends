@@ -1,70 +1,46 @@
-# Getting Started with Create React App
+## 1. App 组件（主组件）
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+- 状态管理：
 
-## Available Scripts
+  friendInfo: 朋友列表数据
+  showAddFriend: 控制是否显示添加朋友表单
+  selectedFriend: 当前选中的朋友
 
-In the project directory, you can run:
+- 关键功能：
 
-### `npm start`
+  handleSelection: 智能切换选中状态（点击已选中的朋友会取消选择）
+  handleSplitBill: 更新朋友的欠款余额，正值表示朋友欠你钱，负值表示你欠朋友钱
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 2. FriendsList & Friend 组件
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+FriendsList: 渲染朋友列表的容器
+Friend: 单个朋友的展示组件
 
-### `npm test`
+并根据 balance 值显示不同的欠款状态：
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+balance > 0: 朋友欠你钱（绿色）
+balance < 0: 你欠朋友钱（红色）
+balance = 0: 两人扯平（普通）
 
-### `npm run build`
+动态按钮文字：选中时显示"Close"，未选中时显示"Select"
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 3. FormAddFriend 组件
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- 添加新朋友的表单组件：
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+  使用 crypto.randomUUID()生成唯一 ID
+  自动生成头像 URL（基于 ID）
+  表单验证：只有输入姓名才能提交
+  提交后自动清空表单
 
-### `npm run eject`
+## 4. FormSplitBill 组件
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+账单分摊的核心组件：
+智能计算：
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+自动计算朋友应付金额：friendBill = bill - myBill
+输入验证：防止个人支出超过总账单
+根据付款人计算最终结果：
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+你付款：朋友欠你 friendBill
+朋友付款：你欠朋友 myBill
